@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>진짜 아프리카를 찾아서!</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fffbf5;
+            --primary: #ff7f50;
+            --secondary: #2ed573;
+            --accent: #1e90ff;
+            --warning: #ee5253;
+        }
+
+        body {
+            font-family: 'Gowun Dodum', sans-serif;
+            background-color: var(--bg);
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh;
+        }
+
+        section { 
+            display: none; width: 90%; max-width: 900px; background: white; 
+            padding: 40px; border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+            border: 4px solid #ffda79; text-align: center; 
+        }
+        
+        /* 활성화된 섹션 표시 */
+        section.active { display: block !important; }
+
+        h1 { color: #d35400; font-size: 2.2rem; margin-top: 0; }
+        .desc { font-size: 1.15rem; color: #576574; margin-bottom: 25px; line-height: 1.6; }
+
+        .btn-group { display: flex; justify-content: center; gap: 15px; margin-top: 25px; flex-wrap: wrap; }
+        button {
+            padding: 15px 35px; border: none; border-radius: 50px; font-family: 'Gowun Dodum', sans-serif;
+            font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.2s;
+            box-shadow: 0 4px 0px rgba(0,0,0,0.1);
+        }
+        .btn-start { background: var(--primary); color: white; font-size: 1.4rem; padding: 20px 50px; }
+        .btn-next { background: var(--secondary); color: white; }
+        .btn-save { background: var(--warning); color: white; }
+        .btn-link { background: var(--accent); color: white; }
+        button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+
+        /* 랭킹 레이아웃 */
+        .activity-box { display: flex; gap: 30px; justify-content: center; align-items: flex-start; margin-top: 20px; }
+        .sticker-list { width: 180px; background: #fff9ed; padding: 15px; border-radius: 20px; border: 2px dashed #ff9f43; min-height: 400px; }
+        .sticker { 
+            background: white; border: 2px solid #ff9f43; padding: 10px; margin-bottom: 10px; 
+            border-radius: 12px; cursor: grab; font-weight: bold; font-size: 1rem;
+        }
+        
+        .diamond-board { background: #fdfdfd; padding: 30px; border-radius: 30px; border: 3px solid #eee; position: relative; }
+        .row { display: flex; justify-content: center; gap: 12px; margin-bottom: 12px; }
+        .slot {
+            width: 100px; height: 100px; border: 2px dashed #ddd; border-radius: 15px;
+            display: flex; align-items: center; justify-content: center; background: #fafafa;
+            position: relative;
+        }
+        .slot-label { position: absolute; color: #ddd; font-weight: bold; font-size: 1.2rem; z-index: 1; pointer-events: none; }
+        .slot .sticker { width: 85%; height: 85%; margin: 0; z-index: 2; display: flex; align-items: center; justify-content: center; text-align: center; }
+
+        .badge { display: inline-block; padding: 8px 20px; border-radius: 20px; font-weight: bold; margin-bottom: 15px; font-size: 1rem; }
+        .badge-1 { background: #e1f5fe; color: #0288d1; }
+        .badge-2 { background: #fff3e0; color: #e65100; }
+
+        .instruction-box { background: #f1f2f6; padding: 25px; border-radius: 20px; margin: 20px 0; border-left: 8px solid var(--accent); text-align: left; }
+    </style>
+</head>
+<body>
+
+    <section id="step-0" class="active">
+        <p style="font-size: 4rem; margin: 0;">🌍</p>
+        <h1>당신이 알고 있는 아프리카는 진짜인가요?</h1>
+        <p class="desc">
+            우리가 알고 있던 아프리카의 모습은 정말 사실일까요?<br>
+            편견을 버리고 진짜 아프리카를 탐험하는 여정을 시작합니다!
+        </p>
+        <button id="entry-btn" class="btn-start" onclick="goNextStep(1)">탐험 입장하기!</button>
+    </section>
+
+    <section id="step-1">
+        <div class="badge badge-1">STEP 1. 1차 랭킹 (나의 생각)</div>
+        <p class="desc">지금 떠오르는 이미지대로 '살기 좋을 것 같은 국가'의 순위를 매겨보세요.</p>
+        <div class="activity-box">
+            <div class="sticker-list">
+                <div class="sticker" draggable="true" id="s1-1">르완다</div>
+                <div class="sticker" draggable="true" id="s1-2">이집트</div>
+                <div class="sticker" draggable="true" id="s1-3">가나</div>
+                <div class="sticker" draggable="true" id="s1-4">남아공</div>
+                <div class="sticker" draggable="true" id="s1-5">케냐</div>
+                <div class="sticker" draggable="true" id="s1-6">에티오피아</div>
+                <div class="sticker" draggable="true" id="s1-7">앙골라</div>
+                <div class="sticker" draggable="true" id="s1-8">나이지리아</div>
+                <div class="sticker" draggable="true" id="s1-9">모로코</div>
+            </div>
+            <div class="diamond-board" id="board-1">
+                <div class="row"><div class="slot"><span class="slot-label">1위</span></div></div>
+                <div class="row"><div class="slot"><span class="slot-label">2위</span></div><div class="slot"><span class="slot-label">3위</span></div></div>
+                <div class="row"><div class="slot"><span class="slot-label">4위</span></div><div class="slot"><span class="slot-label">5위</span></div><div class="slot"><span class="slot-label">6위</span></div></div>
+                <div class="row"><div class="slot"><span class="slot-label">7위</span></div><div class="slot"><span class="slot-label">8위</span></div></div>
+                <div class="row"><div class="slot"><span class="slot-label">9위</span></div></div>
+            </div>
+        </div>
+        <div class="btn-group">
+            <button class="btn-save" onclick="saveJpg('board-1', '1차_랭킹_나의생각')">📸 1차 결과 저장</button>
+            <button class="btn-next" onclick="checkSaveAndGo(2)">다음 단계로 👉</button>
+        </div>
+    </section>
+
+    <section id="step-2">
+        <div class="badge badge-2">탐험 및 학습지 정리</div>
+        <h1>📍 진짜 정보를 찾아서</h1>
+        <div class="instruction-box">
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 0;">
+                "구글 어스 내용을 참고하여 모둠원과 <span style="color: var(--warning); text-decoration: underline;">학습지 1쪽 빈칸</span>을 채우고,<br>
+                정보를 토대로 <span style="font-weight: bold; color: #d35400;">다시 순위를 정해보겠습니다!</span>"
+            </p>
+        </div>
+        <div class="btn-group">
+            <button class="btn-link" onclick="window.open('https://earth.google.com/earth/d/1MaMt5RwIJulaueiJ_3JU7oNdEivKzbkB?usp=sharing', '_blank')">🌍 구글 어스 탐험 시작하기</button>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goNextStep(3)">빈칸을 모두 채웠나요? 2차 랭킹 시작!</button>
+        </div>
+    </section>
+
+    <section id="step-3">
+        <div class="badge badge-2">STEP 2. 2차 랭킹 (데이터 기반)</div>
+        <p class="desc">탐구한 정보를 바탕으로 새롭게 순위를 매겨보세요.</p>
+        <div class="activity-box">
+            <div class="sticker-list">
+                <div class="sticker" draggable="true" id="s2-1">르완다</div>
+                <div class="sticker" draggable="true" id="s2-2">이집트</div>
+                <div class="sticker" draggable="true" id="s2-3">가나</div>
+                <div class="sticker" draggable="true" id="s2-4">남아공</div>
+                <div class="sticker" draggable="true" id="s2-5">케냐</div>
+                <div class="sticker" draggable="true" id="s2-6">에티오피아</div>
+                <div class="sticker" draggable="true" id="s2-7">앙골라</div>
+                <div class="sticker" draggable="true" id="s2-8">나이지리아</div>
+                <div class="sticker" draggable="true" id="s2-9">모로코</div>
+            </div>
+            <div class="diamond-board" id="board-2">
+                <div class="row"><div class="slot"><span class="slot-label">1위</span></div></div>
+                <div class="row"><div class="slot"><span class="slot-label">2위</span></div><div class="slot"><span class="slot-label">3위</span></div></div>
+                <div class="row"><div class="slot"><span class="slot-label">4위</span></div><div class="slot"><span class="slot-label">5위</span></div><div class="slot"><span class="slot-label">6위</span></div></div>
+                <div class="row"><div class="slot"><span class="slot-label">7위</span></div><div class="slot"><span class="slot-label">8위</span></div></div>
+                <div class="row"><div class="slot"><span class="slot-label">9위</span></div></div>
+            </div>
+        </div>
+        <div class="btn-group">
+            <button class="btn-save" onclick="saveJpg('board-2', '2차_랭킹_데이터기반')">📸 2차 결과 저장</button>
+            <button class="btn-next" style="background: #576574;" onclick="alert('모든 활동을 완료했습니다! 수고했어요!')">활동 종료</button>
+        </div>
+    </section>
+
+    <script>
+        let isSaved = false; 
+
+        // 섹션 전환 함수
+        function goNextStep(n) {
+            // 모든 섹션 숨기기
+            const sections = document.getElementsByTagName('section');
+            for(let i=0; i<sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+            // 대상 섹션 보이기
+            const target = document.getElementById('step-' + n);
+            if(target) {
+                target.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function checkSaveAndGo(n) {
+            if (!isSaved) {
+                alert("잠깐! 1차 결과 이미지 저장 버튼을 먼저 눌러주세요! 📸");
+                return;
+            }
+            goNextStep(n);
+        }
+
+        // 이미지 저장
+        function saveJpg(boardId, fileName) {
+            const area = document.getElementById(boardId);
+            html2canvas(area).then(canvas => {
+                const link = document.createElement('a');
+                link.download = fileName + '.jpg';
+                link.href = canvas.toDataURL();
+                link.click();
+                
+                if (boardId === 'board-1') {
+                    isSaved = true;
+                    alert("1차 결과가 저장되었습니다! 이제 다음 단계로 넘어갈 수 있습니다.");
+                }
+            });
+        }
+
+        // 드래그 앤 드롭
+        let draggedItem = null;
+        document.addEventListener('dragstart', (e) => {
+            if(e.target.classList.contains('sticker')) {
+                draggedItem = e.target;
+                setTimeout(() => e.target.style.display = 'none', 0);
+            }
+        });
+        document.addEventListener('dragend', (e) => {
+            if(e.target.classList.contains('sticker')) {
+                e.target.style.display = 'flex';
+                draggedItem = null;
+            }
+        });
+        document.addEventListener('dragover', (e) => e.preventDefault());
+        document.addEventListener('drop', (e) => {
+            const slot = e.target.closest('.slot');
+            if (slot && draggedItem) {
+                const label = slot.querySelector('.slot-label');
+                if (slot.querySelector('.sticker')) {
+                    const list = draggedItem.closest('.activity-box').querySelector('.sticker-list');
+                    list.appendChild(slot.querySelector('.sticker'));
+                }
+                slot.appendChild(draggedItem);
+                if (label) label.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
